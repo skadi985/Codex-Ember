@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+ <OutputType>Exe</OutputType><TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+ <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+ <PlatformTarget>x64</PlatformTarget><AssemblyName>Verify</AssemblyName>
+ <ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><NuGetAudit>false</NuGetAudit>
+ <ApplicationManifest>../src/app.manifest</ApplicationManifest>
+</PropertyGroup>
+<ItemGroup><Compile Include="../src/ThemeProbe.cs" Link="ThemeProbe.cs"/><Compile Include="../src/SwitchBar.cs" Link="SwitchBar.cs"/><Compile Include="../src/WindowTrack.cs" Link="WindowTrack.cs"/><Compile Include="../src/Anchor.cs" Link="Anchor.cs"/>
+ <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+</ItemGroup>
+</Project>

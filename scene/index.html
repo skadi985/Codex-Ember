@@ -1,0 +1,61 @@
+<!doctype html>
+<html class="wall dark" lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余焰 · Codex Ember</title>
+<style>
+html,body{margin:0;overflow:hidden;user-select:none;background:transparent}
+canvas{display:block;pointer-events:none}
+#field,#sparks{position:fixed;inset:0;width:100%;height:100%}
+#field{opacity:var(--visibility,0)}
+#sparks{z-index:1}
+.scene,#dragon{position:fixed;visibility:hidden;pointer-events:none}
+.scene{width:720px;height:120px;bottom:20px}
+.composer{height:100%;border-radius:24px}
+#art{position:absolute;inset:auto 0 100%;width:100%;height:auto;aspect-ratio:400/275}
+</style>
+<canvas id="field"></canvas>
+<div class="scene"><div class="composer"><canvas id="art"></canvas></div></div>
+<div id="dragon" hidden></div>
+<script>
+const $=id=>document.getElementById(id)
+const root=document.documentElement
+const opts=new URLSearchParams(location.search)
+let edgeFog=true,anim,field
+function setEdgeFog(on){
+ if(edgeFog===on)return
+ edgeFog=on
+ if(!window.wallRest)field?.impulse()
+}
+function theme(dark){
+ root.classList.toggle('dark',dark)
+ if(!dark)window.prepareLight?.()
+ else window.releaseLight?.()
+ anim?.refreshTime()
+}
+</script>
+<script>/*PLAYER*/</script>
+<script>/*SPARKS*/</script>
+<script>/*FX*/</script>
+<script>
+async function read(name){
+ const response=await fetch(name+'.bin')
+ if(!response.ok)throw Error('Missing particle data: '+name)
+ return new Uint8Array(await response.arrayBuffer())
+}
+async function init(){
+ const [cinders,bounce,spray]=await Promise.all(['cinders','bounce','spray'].map(read))
+ field=particleField($('field'),$('art'),cinders,bounce,new Uint16Array(spray.buffer))
+ anim=await createDragon($('art'),{
+  autoplay:false, idle:!opts.has('still'),
+  change({frame,state}){
+   field.frame(frame)
+   if(root.dataset.state!==state)root.dataset.state=state
+  }
+ })
+ await window.fluxReady
+}
+window.ready=init()
+/*BRIDGE*/
+</script>
+</html>
